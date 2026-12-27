@@ -1,0 +1,16 @@
+{
+  "C7519": {"part": "USBLC6-2SC6", "rotation": 270.0},
+  "C7666": {"part": "74LVC1G08", "rotation": 180.0},
+  "C8545": {"part": "2N7002", "rotation": 180.0},
+  "C20917": {"part": "AO3400A", "rotation": 180.0},
+  "C118474": {"part": "MAX31865xTP", "rotation": 270.0},
+  "C160404": {"part": "I2C", "offset": [0.0, 0.06]},
+  "C165948": {"part": "USB_C_Receptacle_USB2.0_14P", "offset": [0.0, 1.571]},
+  "C506795": {"part": "FH12A-40S-0.5SH(55)", "rotation": 180.0, "offset": [0.0, 0.22]},
+  "C553147": {"part": "CSD18509Q5B", "rotation": 270.0},
+  "C2071056": {"part": "AP63205WU", "rotation": 270.0},
+  "C2150443": {"part": "BTS50010-1TAD", "offset": [-2.09, 0.0]},
+  "C2913204": {"part": "ESP32-S3-WROOM-1", "offset": [0.0, -3.625]},
+  "C7420333": {"part": "BAT54S", "rotation": 180.0},
+  "C20069155": {"part": "BC817", "rotation": 180.0}
+}
