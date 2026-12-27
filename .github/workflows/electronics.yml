@@ -15,6 +15,7 @@ jobs:
     env:
       # The library tables of the image belong to its "kicad" user.
       KICAD_CONFIG_HOME: /home/kicad/.config/kicad
+      KICAD10_3DMODEL_DIR: /usr/share/kicad/3dmodels
     steps:
       - name: Checkout Repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
