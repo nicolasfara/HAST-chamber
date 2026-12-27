@@ -38,4 +38,8 @@ kicad-cli sch export bom --fields 'Reference,Value,Footprint,LCSC,${DNP}' \
 kicad-cli pcb export pos --format csv --units mm --side front --smd-only -o "$work/pos.csv" "$pcb"
 python3 "$here/jlcpcb.py" "$work/bom.csv" "$work/pos.csv" "$here/jlcpcb_corrections.json" "$out"
 
+# KiCad from nixpkgs names the stock 3D models .stpZ, the official builds .step.
+if compgen -G "${KICAD10_3DMODEL_DIR:-/nonexistent}/Resistor_SMD.3dshapes/*.step" >/dev/null; then
+  sed -i '/KICAD10_3DMODEL_DIR/s/\.stpZ"/.step"/' "$pcb"
+fi
 kicad-cli pcb render --side top --quality high -o "$out/pcb.png" "$pcb"
