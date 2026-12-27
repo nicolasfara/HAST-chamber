@@ -42,4 +42,7 @@ bom/
 # Gerber export output
 out/
 
+# Fabrication files (regenerated in CI)
+production/
+
 # End of https://www.toptal.com/developers/gitignore/api/kicad
