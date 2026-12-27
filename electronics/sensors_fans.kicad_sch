@@ -9538,7 +9538,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical"
+		(property "Footprint" "HAST:FanPinHeader_1x04_P2.54mm_Horizontal"
 			(at 62.23 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -9592,7 +9592,7 @@
 			)
 		)
 	
-		(property "LCSC" "C504991"
+		(property "LCSC" ""
 			(at 62.23 176.53 0)
 			(hide yes)
 			(effects
@@ -9601,7 +9601,7 @@
 				)
 			)
 		)
-		(property "MPN" "22272041"
+		(property "MPN" "KF2510 3+1 90deg"
 			(at 62.23 176.53 0)
 			(hide yes)
 			(effects
@@ -11481,7 +11481,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical"
+		(property "Footprint" "HAST:FanPinHeader_1x04_P2.54mm_Horizontal"
 			(at 62.23 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -11535,7 +11535,7 @@
 			)
 		)
 	
-		(property "LCSC" "C504991"
+		(property "LCSC" ""
 			(at 62.23 135.89 0)
 			(hide yes)
 			(effects
@@ -11544,7 +11544,7 @@
 				)
 			)
 		)
-		(property "MPN" "22272041"
+		(property "MPN" "KF2510 3+1 90deg"
 			(at 62.23 135.89 0)
 			(hide yes)
 			(effects

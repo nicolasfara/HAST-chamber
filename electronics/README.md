@@ -39,5 +39,8 @@ corrections, by LCSC code. When you replace a part, check if it needs a new entr
 - In the assembly preview, check pin 1 of all ICs, J1 and J9. The rotations of U4, U5,
   D2, D3 and C5 are not confirmed.
 - Solder by hand: SW1, SW3, SW4, SW5 (bottom); CB1, J2-J8, J11, JP3, K1, F2 (top)
+- Buy J5 and J6 separately (not at JLCPCB): right-angle 4-pin PWM fan header, "KF2510 3+1
+  90 degrees". The short lock must be on the PCB side, over pins 1-3. If the lock is on the
+  top, the pin order is reversed: do not use the part. The header overhangs the edge by 7.6 mm.
 
 [design-rules]: https://github.com/labtroll/KiCad-DesignRules
