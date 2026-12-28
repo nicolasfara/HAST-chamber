@@ -7941,7 +7941,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL4030-XXX"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FNR4030S"
 			(at 109.22 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10216,7 +10216,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5030-XXX"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FNR5040S"
 			(at 179.07 101.6 0)
 			(hide yes)
 			(show_name no)
