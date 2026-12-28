@@ -42,4 +42,10 @@ bom/
 # Gerber export output
 out/
 
+# KiCad local history (a nested git repository)
+.history/
+
+# Fabrication files (regenerated in CI)
+production/
+
 # End of https://www.toptal.com/developers/gitignore/api/kicad

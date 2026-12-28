@@ -5,13 +5,14 @@
 # Values checked against the JLCPCB capability page in October 2026.
 #
 # Assumptions (the cheapest standard process):
-# - FR4, 1 oz outer copper, 0.5 oz inner copper, 2 or more layers.
+# - FR4, 2 oz outer copper, 4 layers.
 # - Board thickness > 1.0 mm. The 0.1/0.2 mm via is only available for
 #   boards <= 1.0 mm thick with ENIG/OSP finish, so it is not allowed here.
 # - Where 2-layer and multilayer values differ, these rules use the stricter
 #   value. Then the same rules work for 2-layer and 4-layer boards.
-# - With 2 oz copper, set track width/spacing to 0.16 mm (2-layer) or 0.15 mm
-#   (multilayer) and solder mask web to 0.20 mm.
+# - Outer track width/spacing is 0.15 mm because of the 2 oz multilayer copper.
+#   With 1 oz copper it can go back to 0.10 mm.
+# - The solder mask web for 2 oz is 0.20 mm (Board Setup, not checked here).
 #
 # KiCad documentation: https://docs.kicad.org/master/en/pcbnew/pcbnew_advanced.html#custom_design_rules
 #
@@ -27,11 +28,11 @@
 # Tracks and copper clearance
 #
 
-# JLCPCB: "1oz: 1-2 layer 0.10/0.10 mm (4/4 mil); multilayer 0.09/0.09 mm (3.5/3.5 mil)"
-(rule "Track width, outer layer (1oz copper)"
+# JLCPCB: 2 oz multilayer: 0.15/0.15 mm. Inner layers (1 oz or less): 0.09/0.09 mm
+(rule "Track width, outer layer (2oz copper)"
 	(layer outer)
 	(condition "A.Type == 'Track'")
-	(constraint track_width (min 0.1mm))
+	(constraint track_width (min 0.15mm))
 )
 
 (rule "Track width, inner layer"
@@ -40,9 +41,9 @@
 	(constraint track_width (min 0.09mm))
 )
 
-(rule "Copper clearance, outer layer (1oz copper)"
+(rule "Copper clearance, outer layer (2oz copper)"
 	(layer outer)
-	(constraint clearance (min 0.1mm))
+	(constraint clearance (min 0.15mm))
 )
 
 (rule "Copper clearance, inner layer"
@@ -54,6 +55,28 @@
 (rule "Clearance: pad to pad"
 	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net")
 	(constraint clearance (min 0.15mm))
+)
+
+# Project rules (not JLCPCB limits). A custom clearance rule replaces the
+# clearance of the zone and of the net class. Without these two rules, the
+# zones fill at only 0.15 mm.
+(rule "Clearance: copper zones"
+	(condition "A.Type == 'Zone' && A.Net != B.Net")
+	(constraint clearance (min 0.3mm))
+)
+
+(rule "Clearance: HighCurrent net class"
+	(condition "A.hasNetclass('HighCurrent') && A.Net != B.Net")
+	(constraint clearance (min 0.4mm))
+)
+
+# The 25 A return goes through the GND planes: J3 pin 1 to the source of Q4.
+# These pads connect to the outer GND zones with no thermal relief.
+# The inner planes keep the thermal relief, so J3 is easier to solder.
+(rule "Solid GND: 25 A return pads"
+	(layer outer)
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('J3') || A.memberOfFootprint('Q4'))")
+	(constraint zone_connection solid)
 )
 
 #
@@ -193,4 +216,34 @@
 	(layer outer)
 	(condition "A.Type == 'Pad' && B.Layer == '?.Silkscreen'")
 	(constraint silk_clearance (min 0.15mm))
+)
+
+# The KiCad test point footprint (TestPoint_Pad_D1.0mm) draws its circle
+# 0.14 mm from its own pad. The 0.01 mm shortfall is cosmetic only.
+(rule "Pad to Silkscreen: test points"
+	(layer outer)
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('TP*') && B.Layer == '?.Silkscreen'")
+	(constraint silk_clearance (min 0.135mm))
+)
+
+# U4 pin 5 (GND) connects to the thermal pad through a direct track.
+# One zone spoke is sufficient for this pin.
+(rule "One spoke: U4 GND pin"
+	(constraint min_resolved_spokes 1)
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && A.memberOfFootprint('U4')"))
+
+
+# U3 (LMR33630): the thermal pad and its vias connect to all GND copper with
+# no thermal relief. The planes are the heatsink of the regulator.
+(rule "Solid GND: U3 thermal pad"
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && A.memberOfFootprint('U3') && A.Pad_Number == '9'")
+	(constraint zone_connection solid)
+)
+
+# The solder mask opening of a fiducial is 2 mm in diameter. The copper zones
+# stay out of it, so that the camera sees only the 1 mm copper dot.
+(rule "Clearance: fiducials"
+	(layer outer)
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('FID*')")
+	(constraint clearance (min 0.6mm))
 )
